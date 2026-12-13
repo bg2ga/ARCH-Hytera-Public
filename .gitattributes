@@ -1,0 +1,7 @@
+* text=auto
+*.apk binary
+*.idsig binary
+*.png binary
+*.jpg binary
+*.jar binary
+*.so binary

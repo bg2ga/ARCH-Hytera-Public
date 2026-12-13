@@ -1,0 +1,90 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'cn.arch.dmr'
+    compileSdk 34
+    defaultConfig {
+        minSdk 24
+        targetSdk 34
+        versionCode 616
+        versionName "3.2.84"
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    flavorDimensions "edition"
+    productFlavors {
+        hyteraInternal {
+            dimension "edition"
+            applicationId "cn.arch.dmr.hytera.public"
+            versionCode 4
+            versionName "1.1.2-HYTERA-PUBLIC"
+            manifestPlaceholders = [appLabel: "ARCH海能达公开版"]
+            buildConfigField "boolean", "PUBLIC_EDITION", "false"
+            buildConfigField "boolean", "HYTERA_EDITION", "true"
+            buildConfigField "boolean", "OVERSEAS_EDITION", "false"
+            buildConfigField "String", "APP_DISPLAY_TITLE", '"ARCH海能达公开版"'
+            buildConfigField "String", "APP_EDITION_LABEL", '"海能达公开版"'
+            buildConfigField "String", "DISPLAY_VERSION_LABEL", '"1.1.2（海能达公开版）"'
+            buildConfigField "String", "UPDATE_VERSION_URL", '"https://hljrsa.cn:50113/releases/ota/arch-hytera-public-version.json"'
+            buildConfigField "String", "UPDATE_FALLBACK_URL", '"https://hljrsa.cn:50113/releases/ota/arch-hytera-public-version.json"'
+        }
+    }
+    // externalNativeBuild { cmake { path "src/main/jni/CMakeLists.txt" } } // 用 jniLibs 预编译 so
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+}
+
+androidComponents {
+    onVariants(selector().withName("hyteraInternalRelease")) { variant ->
+        // SIP is intentionally excluded from the public edition.
+        variant.packaging.jniLibs.excludes.add("**/libpjsua2.so")
+        variant.packaging.jniLibs.excludes.add("**/libc++_shared.so")
+    }
+}
+
+dependencies {
+    implementation 'net.i2p.crypto:eddsa:0.3.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-session:1.4.1'
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

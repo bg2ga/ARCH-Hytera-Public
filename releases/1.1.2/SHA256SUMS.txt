@@ -1,0 +1,2 @@
+b203407b158168fd51a95a5cef43e7c0bee52ab5356414441bfe4075beff8497  ARCH-Hytera-Public-1.1.2-aligned.apk
+a046f250a8226f1a30438dae374d55909f575cf28984459df1f07ffb121373b8  ARCH-Hytera-Public-1.1.2.apk
